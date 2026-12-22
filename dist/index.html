@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="개인 학습 자료를 편하게 넘겨보는 이미지 뷰어">
+  <title>Folio — 개인 교재 뷰어</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">◈</div>
+        <div>
+          <h1>folio<span>.</span></h1>
+          <p>개인 교재 뷰어</p>
+        </div>
+      </div>
+      <div class="header-actions"><button id="embed" class="quiet"><span class="symbol">⤢</span><span>임베드
+            링크</span></button><button id="theme" class="icon" title="라이트 모드" aria-label="테마 전환">☀</button><button
+          class="primary" id="upload"><span class="plus">＋</span> 이미지 추가</button></div>
+      <input id="files" type="file" accept="image/*" multiple hidden>
+    </header>
+    <section class="bookbar">
+      <div class="booktitle">
+        <div class="bookicon">▤</div>
+        <div>
+          <div class="titleline">
+            <h2 id="bookname">Git & GitHub</h2><span id="sample" class="tag">DEMO</span>
+          </div>
+          <p id="description">Git 기초 개념 · 가상 교재</p>
+        </div>
+      </div>
+      <div class="seg" aria-label="보기 방식"><button id="carousel" aria-pressed="true">▣ <span>캐러셀</span></button><button
+          id="ebook" aria-pressed="false">▥ <span>전자책</span></button></div>
+    </section>
+    <main id="reader" class="reader">
+      <div class="stage" id="stage">
+        <div class="stage-top"><span id="chapter">CHAPTER 01</span><button id="turn-effect" class="turn-effect"
+            role="switch" aria-checked="true" aria-label="책장 넘김 애니메이션" hidden><span class="switch-track"
+              aria-hidden="true"><i></i></span><span>책장 효과</span><span id="effect-state">ON</span></button><span
+            id="status" aria-live="polite">1 / 6</span></div>
+        <div class="reading-area">
+          <button class="nav prev" id="prev" aria-label="이전 페이지" title="이전 페이지 (←)">‹</button>
+          <div class="viewport" id="viewport">
+            <div id="paper" class="paper"></div>
+          </div>
+          <button class="nav next" id="next" aria-label="다음 페이지" title="다음 페이지 (→)">›</button>
+        </div>
+        <div class="stage-bottom">
+          <div class="toolbar">
+            <div class="tools"><button id="thumbtoggle" class="icon on" aria-label="썸네일 표시 전환"
+                title="썸네일 표시 전환">▦</button><span class="separator"></span><button id="first" class="icon" title="첫 페이지"
+                aria-label="첫 페이지">|‹</button><button id="last" class="icon" title="마지막 페이지"
+                aria-label="마지막 페이지">›|</button></div>
+            <div class="pagination"><label for="page" class="sr">페이지 번호</label><input id="page" type="number" min="1"
+                value="1"><span>/</span><span id="total">6</span></div>
+            <div class="tools right"><button id="minus" class="icon" title="축소" aria-label="축소">−</button><button
+                id="zoom" class="zoom" title="확대 초기화">100%</button><button id="plus" class="icon" title="확대"
+                aria-label="확대">＋</button><span class="separator"></span><button class="icon" id="full" title="전체화면"
+                aria-label="전체화면">⛶</button></div>
+          </div>
+          <div class="progress" id="progress"><i></i></div>
+        </div>
+      </div>
+      <section class="thumb-panel" id="thumbpanel">
+        <div class="thumbhead">
+          <h3>페이지 <span id="thcount">6</span></h3><button id="reset" class="quiet">샘플 교재 복원</button>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+      </section>
+    </main>
+    <footer><span class="privacy">◉ &nbsp; 이미지는 이 브라우저에만 저장됩니다.</span><span class="keys"><kbd>←</kbd> <kbd>→</kbd> 페이지
+        이동 &nbsp;·&nbsp; <kbd>F</kbd> 전체화면</span></footer>
+  </div>
+  <div id="toast" role="status"></div>
+  <script src="page-turn.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
